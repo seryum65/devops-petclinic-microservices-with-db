@@ -10,7 +10,7 @@ rancher kubectl create secret generic regcred -n petclinic-prod-ns \
 rm -f k8s/config
 rancher cluster kf $CLUSTERID > k8s/config
 chmod 400 k8s/config
-AWS_REGION=$AWS_REGION helm repo add stable-petclinic s3://petclinic-helm-charts-seryum26/stable/myapp/ || echo "repository name already exists"
+AWS_REGION=$AWS_REGION helm repo add stable-petclinic s3://petclinic-helm-charts-seryum/stable/myapp/ || echo "repository name already exists"
 AWS_REGION=$AWS_REGION helm repo update
 helm package k8s/petclinic_chart
 helm s3 push --force petclinic_chart-${BUILD_NUMBER}.tgz stable-petclinic
